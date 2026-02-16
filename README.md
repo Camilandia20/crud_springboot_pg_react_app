@@ -583,3 +583,138 @@ Ahora la API:
 ✔ Devuelve códigos HTTP adecuados
 ✔ Proporciona mensajes claros al cliente
 ✔ Sigue buenas prácticas REST 🚀
+
+
+## 📦 Paso: Uso de DTOs (Data Transfer Objects)
+
+En aplicaciones reales **no es una buena práctica exponer directamente las entidades**.
+
+Aunque funcione, genera varios problemas:
+
+❌ Acoplamiento entre API y base de datos  
+❌ Riesgos de seguridad  
+❌ Dificultad para evolucionar el modelo  
+❌ Exposición de campos sensibles 
+
+La solución es usar **DTOs**.
+
+## 📘 ¿Qué es un DTO?
+
+Un **DTO (Data Transfer Object)** es un objeto diseñado únicamente para
+**transportar datos entre capas o hacia el cliente**.
+
+No representa una tabla.
+
+No contiene lógica de negocio.
+
+Solo define **qué datos se envían o reciben**.
+
+## 🎯 Ventajas de usar DTOs
+
+✔ Ocultar campos innecesarios  
+✔ Evitar exponer la estructura interna de la entidad  
+✔ Controlar la API de forma independiente  
+✔ Mejorar seguridad y mantenibilidad 
+
+### ✅ Código del DTO
+
+```
+package com.example.demo.dto;
+
+public class UserDTO {
+
+    private String name;
+    private String username;
+    private String email;
+
+    // Getters and setters
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+}
+```
+### Diferencia clave con la Entidad
+
+Entidad (User):
+
+✔ Tiene @Entity
+✔ Se guarda en la base de datos
+✔ Contiene id
+
+DTO (UserDTO):
+
+✔ No tiene anotaciones JPA
+✔ No representa tabla
+✔ Solo transporta datos
+
+### Usar DTO en el Controller (para este paso tienes que modificar tu controlador)
+
+CREATE usando DTO
+```
+@PostMapping("/user")
+User newUser(@RequestBody UserDTO newUserDTO) {
+
+    User user = new User();
+    user.setName(newUserDTO.getName());
+    user.setUsername(newUserDTO.getUsername());
+    user.setEmail(newUserDTO.getEmail());
+
+    return userRepository.save(user);
+}
+```
+✔ El cliente envía un DTO
+✔ La entidad se construye internamente
+✔ La BD sigue usando User
+
+READ ALL usando DTO
+
+```
+@GetMapping("/users")
+List<UserDTO> getAllUsers() {
+
+    return userRepository.findAll()
+            .stream()
+            .map(user -> {
+                UserDTO dto = new UserDTO();
+                dto.setName(user.getName());
+                dto.setUsername(user.getUsername());
+                dto.setEmail(user.getEmail());
+                return dto;
+            })
+            .toList();
+}
+
+```
+
+✔ La API no expone la entidad
+✔ Solo se envían datos necesarios
+
+Conclusión de este paso
+
+Ahora la API:
+
+✔ Está desacoplada del modelo de persistencia
+✔ Es más segura
+✔ Sigue buenas prácticas REST
+✔ Permite evolucionar la entidad sin romper clientes 🚀
