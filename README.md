@@ -67,7 +67,7 @@ Desde pgAdmin:
 
 1. Crear base de datos:
 
-2. Guardar:
+2. Guardar(tener a la mano los valores segun la cofig de postgress para ponerlos en application.properties):
 
 - Usuario
 - Password
@@ -112,7 +112,9 @@ com.ejemplo.cruddemo
  ├── controller
  ├── model
  ├── repository
+ ├── services
  └── exception
+ 
 
 ## Paso 6 Crear la primera entidad (User)
 
@@ -178,8 +180,6 @@ Spring Boot y JPA los utilizan para:
 
 Con esta clase ya tenemos nuestra primera entidad persistente.
 
-Spring Boot podrá crear automáticamente la tabla user en PostgreSQL.
-
 ## 🗂️ Paso 7: Crear el Repository
 
 Después de definir una **entidad**, el siguiente paso es crear el **Repository**.
@@ -243,6 +243,7 @@ No necesitamos escribir código.
 ## 🗂️ Paso 8: Ejecutar la aplicación
 
 Una vez creada la entidad y el repository, podemos iniciar la aplicación.
+esto creara la tabla con unestro modelo Usuarios en la base de datos
 
 ### En tu IDE (VsCode o IJ)
 
